@@ -873,9 +873,9 @@ def _perfect_games(conn):
 def api_notable(conn):
     """Games worth reading, rather than games you already know the date of.
 
-    Not a complete list of anything, and the page says so: box scores start in
-    1897, so Bobby Lowe's four home runs in 1894 cannot be here, and the two
-    perfect games of 1880 cannot either. What it is instead is every one of
+    Not a complete list of anything, and the page says so: there are no box
+    scores from 1876 to 1894, so Bobby Lowe's four home runs in 1894 cannot be
+    here, and the two perfect games of 1880 cannot either. What it is instead is every one of
     these the data can show, including the ones nobody else lists -- Rube
     Currie's perfect game in the Negro National League, seventeen Negro League
     no-hitters, Satchel Paige's two.

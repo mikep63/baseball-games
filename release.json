@@ -1,41 +1,41 @@
 {
-  "firstBattingSeason": 1897,
-  "firstBoxSeason": 1897,
+  "firstBattingSeason": 1871,
+  "firstBoxSeason": 1871,
   "firstPlaySeason": 1900,
   "flBatLines": 0,
-  "games": 240265,
+  "games": 242753,
   "gametypes": {
     "allstar": 141,
-    "championship": 121,
-    "division": 519,
-    "exhibition": 1084,
-    "lcs": 670,
+    "championship": 122,
+    "division": 535,
+    "exhibition": 1050,
+    "lcs": 680,
     "playoff": 1,
-    "regular": 236949,
-    "wildcard": 73,
-    "worldseries": 707
+    "regular": 239430,
+    "wildcard": 82,
+    "worldseries": 712
   },
-  "people": 27049,
+  "people": 27353,
   "rows": {
-    "bat": 5684605,
-    "box_event": 1254431,
-    "fld": 5235189,
-    "game_start": 3919011,
-    "pinch_hit": 471322,
-    "pinch_run": 85409,
-    "pit": 1227889,
-    "roster": 138160,
-    "sub": 1787561
+    "bat": 5808067,
+    "box_event": 1288872,
+    "fld": 5354730,
+    "game_start": 3973335,
+    "pinch_hit": 476629,
+    "pinch_run": 86478,
+    "pit": 1255306,
+    "roster": 139905,
+    "sub": 1820804
   },
   "seasons": {
     "first": 1871,
-    "last": 2025
+    "last": 2026
   },
   "sideLeagues": {
-    "acrossTwo": 10232,
-    "both": 239636,
+    "acrossTwo": 10959,
+    "both": 242125,
     "neither": 355
   },
-  "withBox": 221408,
-  "withPlays": 207450
+  "withBox": 226560,
+  "withPlays": 211371
 }

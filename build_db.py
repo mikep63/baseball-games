@@ -35,8 +35,13 @@ DB_PATH = os.path.join(BASE, "retro.sqlite")
 TEAM_CODE_FIXES = []
 
 # Game-log files that aren't a regular season
+# glct is the 1900 Chronicle-Telegraph Cup, Brooklyn and Pittsburgh, four
+# games in October. It came first as box files only (summer 2026), filed by
+# the box's own `championship`; the December 2026 release added this log, and
+# the log decides, so it carries the same word or the Cup lands in both clubs'
+# regular seasons.
 SPECIAL_LOGS = {"glas": "allstar", "glws": "worldseries", "gllc": "lcs",
-                "gldv": "division", "glwc": "wildcard"}
+                "gldv": "division", "glwc": "wildcard", "glct": "championship"}
 
 OFF = ["ab", "h", "d", "t", "hr", "rbi", "sh", "sf", "hbp", "bb", "ibb",
        "so", "sb", "cs", "gidp", "ci", "lob"]            # 17, game-log order

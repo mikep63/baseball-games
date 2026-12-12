@@ -1,7 +1,7 @@
 # Baseball Games
 
 A zero-dependency local web app over the [Retrosheet](https://www.retrosheet.org)
-game and box-score files: **240,265 games, 1871–2025**, of which 221,408 have a
+game and box-score files: **242,753 games, 1871–2026**, of which 226,560 have a
 full box score. Python standard library only — no pip installs.
 
 It is the sibling of `baseball-records`, which does the same job over the
@@ -61,7 +61,7 @@ about 103 KB each, the same club-season unit `plays/` uses. Opening one 2019
 box score cost 6.1 MB when the two lived together; it costs 364 KB now, or
 1.1 MB counting the index the first time that season is touched.
 
-`docs/` is about 647 MB and **is committed**, which is the cost of serverless
+`docs/` is about 661 MB and **is committed**, which is the cost of serverless
 hosting. Most shards are byte-identical between releases, so the yearly growth
 is the seasons that actually changed rather than another full copy.
 
@@ -92,10 +92,13 @@ because JavaScriptCore has no `DecompressionStream` either.
 
 Worth knowing before trusting a number:
 
-- **Results go back to 1871, batting lines only to 1897.** The game logs for
-  1871–1896 carry the score and nothing else — no team batting totals, let
-  alone per-player ones. 26 seasons, 17,601 games. The 1897 National League
-  arrived with the summer 2026 release; 1896 is still the wall.
+- **Results go back to 1871; batting lines cover 1871–1875 and 1895 on, with a
+  hole between.** The nineteen seasons from 1876 to 1894, 14,929 games, carry
+  the score and nothing else — no team batting totals, let alone per-player
+  ones. The 1897 National League arrived with the summer 2026 release; the
+  December 2026 release added the National Association (1,081 of its 1,086
+  games) and the 1895 and 1896 National League (1,588 of 1,591), so the wall is
+  1894 now, and the National Association stands on the far side of it.
 - **Play-by-play is complete for the AL and NL from 1908**, which is earlier
   than Retrosheet's reputation suggests — 1908 and 1909 arrived complete with
   the summer 2026 release. Four seasons are one game short. The Federal League

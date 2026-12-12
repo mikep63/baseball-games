@@ -160,13 +160,15 @@ async function main() {
         // The date picks the day and keeps the club; the button opens the game.
         && h.includes('href="#/games?season=1927&team=NY1&date=1927-')
         && h.includes('<a class="pill" href="#/game/')],
-    /* 1871 has no box scores at all -- Retrosheet knows the game happened and
-       who won, and nothing about who played. The button says so and stays a
-       link, because that page still carries the result and the park. */
-    ['games (1871) — a day with no box scores', () =>
-      V.viewGames([], Q({ season: 1871, date: '1871-05-04' })),
-      h => h.includes('May 4, 1871')
-        && h.includes('<a class="pill quiet" href="#/game/FW1187105040')
+    /* 1876-1894 have no box scores at all -- Retrosheet knows the game
+       happened and who won, and nothing about who played. The button says so
+       and stays a link, because that page still carries the result and the
+       park. (This was 1871 until the December 2026 release brought the
+       National Association's box scores.) */
+    ['games (1880) — a day with no box scores', () =>
+      V.viewGames([], Q({ season: 1880, date: '1880-05-01' })),
+      h => h.includes('May 1, 1880')
+        && h.includes('<a class="pill quiet" href="#/game/CL2188005010')
         && h.includes('>game</a>') && !h.includes('>box</a>')],
     /* A round other than the regular season is narrow too. 1927's was a sweep,
        so this is four rows -- and the type filter, unlike the club, leaves the
@@ -237,13 +239,13 @@ async function main() {
         && h.includes('<td class="l">April 12, 1927</td>')
         && h.includes('<td class="l">New York Yankees</td>')
         && !h.includes('>April 12, 1927</a>')],
-    /* His 741 games used to be one bucket called "Negro Leagues", which was
+    /* His 743 games used to be one bucket called "Negro Leagues", which was
        a league wearing a game type's clothes. Retrosheet says what each of
-       them was: 509 regular-season games -- 679 hits, 136 home runs -- and
+       them was: 514 regular-season games -- 686 hits, 136 home runs -- and
        then exhibitions, championship series and the East-West All-Star Game
        as sections of their own. */
     ['player — Josh Gibson, by the kind of game', () => V.viewPlayer(['gibsj101'], Q({})),
-      h => h.includes('Josh Gibson') && h.includes('>679<') && h.includes('>136<')
+      h => h.includes('Josh Gibson') && h.includes('>686<') && h.includes('>136<')
         && h.includes('Exhibition') && h.includes('Championship series')
         && h.includes('All-Star Game') && !h.includes('Negro Leagues')],
     /* A pitcher's line is read for W-L-ERA before anything else, and none of

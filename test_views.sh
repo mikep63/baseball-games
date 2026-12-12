@@ -41,8 +41,8 @@ for u in \
   "games?season=1933&limit=0" \
   "games?season=1933&limit=400&league=NN2" \
   "games?season=1920&limit=400&league=NN1" \
-  "teams?season=1871" \
-  "games?season=1871&limit=400&date=1871-05-04" \
+  "teams?season=1880" \
+  "games?season=1880&limit=400&date=1880-05-01" \
   "park/BLO01" \
   "games?season=1927&limit=400&date=1927-07-04" \
   "game/NYA195610080" \

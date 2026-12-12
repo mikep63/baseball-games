@@ -1661,8 +1661,8 @@ async function viewNotable(_, q) {
     <p class="note">${esc(meta.note)}</p>
     <p class="note">Derived from the box scores here, not taken from a list —
       so it reaches games no official list carries, and stops where the data
-      does. Box scores start in 1897: Bobby Lowe's four home runs in 1894 and
-      the two perfect games of 1880 cannot appear. The Federal League of
+      does. There are no box scores from 1876 to 1894, so Bobby Lowe's four
+      home runs in 1894 and the two perfect games of 1880 cannot appear. The Federal League of
       1914–15 has no box scores at all, and the Negro Leagues are in.</p>
     ${table([{ t: 'Box', l: 1 }, { t: 'Date', l: 1 },
       { t: meta.id === 'nohit' || meta.id === 'perfect' ? 'Pitcher' : 'Batter', l: 1 },
@@ -1824,10 +1824,11 @@ async function viewAbout() {
       wrong on double switches.</p>
 
     <h3>What the data can and can't say</h3>
-    <p class="note">Game results go back to 1871, but the nineteenth-century game
-      logs carry only the result — no batting lines at all before 1897. Per-player
-      box scores are complete for the National League from 1897 and for both
-      leagues from the American League's first season in 1901. The play-by-play
+    <p class="note">Game results go back to 1871, but from 1876 to 1894 the game
+      logs carry only the result — no batting lines at all. Per-player box scores
+      cover the National Association of 1871–75 (all but five games), the National
+      League from 1895, and both leagues from the American League's first season
+      in 1901. The play-by-play
       starts later: complete for the American and National Leagues from 1908,
       and before that only 33 scattered games back to 1900. The Federal League
       of 1914–15 has no box scores at all — 1,243 games with the result and the
