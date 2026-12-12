@@ -101,9 +101,11 @@ Worth knowing before trusting a number:
   1894 now, and the National Association stands on the far side of it.
 - **Play-by-play is complete for the AL and NL from 1907**, which is earlier
   than Retrosheet's reputation suggests — 1908 and 1909 arrived complete with
-  the summer 2026 release, and 1907 (1,238 games, where it had 5) with the
-  December one. Before 1907 there are 28 scattered games back to 1900. Four seasons are one game short. The Federal League
-  of 1914–15 is the whole of the apparent gap in those years.
+  the summer 2026 release, and 1907 (1,238 games, where it had 5, some of
+  them deduced from box scores and newspaper accounts) with the December one.
+  Before 1907 there are 28 scattered games back to 1900. Four seasons are one
+  game short. The Federal League of 1914–15 is the whole of the apparent gap
+  in those years.
 - **The Federal League of 1914–15 has no box scores at all.** Its 1,243 games
   carry the game log's result and team totals and not one player line — no
   batting, pitching or fielding rows, and no play-by-play either. A career
@@ -291,7 +293,7 @@ Add it to `SPECIAL_LOGS`.
 
 **3. What will fail, and should.** Several view tests assert career totals
 against the published record — Walter Johnson 417–279, Klem's 5,369 games,
-Josh Gibson's 633 hits. A release that revises games those men played in will
+Josh Gibson's 686 hits. A release that revises games those men played in will
 move them. Read the `release.json` diff first: if it explains the change, the
 figures in `test_views.js` are what to update, and they are deliberately hard
 to update by accident.
@@ -299,6 +301,17 @@ to update by accident.
 **4. What to re-read in this file.** The counts in the opening paragraph, and
 every era claim under *What the data can and can't say*. They are assertions
 about a particular release; `release.json` holds the current answers.
+
+**5. What the release note says about notation.** Retrosheet's announcement
+(the fall 2026 one is `retrosheet.org/fall2026release.html`) names any change
+to the event-file notation, and that is the one change the build can't catch:
+a new form loads without complaint and is only misread on the page. Fall 2026
+let a steal or caught stealing ride inside a runner's move, `W.1X3(CS3(15))`,
+which the play reader silently dropped until it was taught. A move it can't
+read now leaves the whole play as shorthand, so a new form shows as shorthand
+rather than as a play missing a runner. Add the new form to
+`spec/plays_english.json` and teach both front ends. The same page lists the
+games revised (`Fall2026updates.csv` that time: 9,171 games).
 
 ## Licence
 
