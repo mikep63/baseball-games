@@ -23,6 +23,21 @@
     { "event": "SB2", "text": "Stole second." },
     { "event": "CS3(25)", "text": "Caught stealing third." },
     { "event": "WP.2-3", "text": "Wild pitch. Runner on second to third." },
+    { "event": "K+SB3", "text": "Strikeout. Stole third.",
+      "note": "A strikeout or walk can carry a second event after a +. It is not the hard-hit mark, so it must be found before those are stripped; read as one play, the second event vanished from 38,499 plays." },
+    { "event": "K+CS2(24)/DP", "text": "Strikeout. Caught stealing second. Double play." },
+    { "event": "K+WP.B-1", "text": "Strikeout. Wild pitch. Batter to first." },
+    { "event": "W+WP.3-H(NR)", "text": "Walk. Wild pitch. Runner on third scored." },
+    { "event": "IW+CSH(2)", "text": "Intentional walk. Caught stealing home." },
+    { "event": "I+CS3(25)", "text": "Intentional walk. Caught stealing third.",
+      "note": "I is the short form of IW, and this one play (ATL198807270) is the only combined walk written with it." },
+    { "event": "K+E2.B-1", "text": "Strikeout. Error by the catcher. Batter to first.",
+      "note": "After a +, an error is the fielder's mistake on the play, not the batter reaching on one." },
+    { "event": "PO2(E1).2-3", "text": "Pickoff attempt at second, error by the pitcher. Runner on second to third.",
+      "note": "An E inside the parentheses undoes the out. Read without it, 18,370 pickoffs and caught stealings were outs that weren't." },
+    { "event": "CS2(E4).1-2", "text": "Stealing second, safe on an error by the second baseman. Runner on first to second." },
+    { "event": "POCS2(136E4)", "text": "Picked off stealing second, safe on an error by the second baseman." },
+    { "event": "SB3;SB2", "text": "Stole third, stole second." },
 
     { "event": "HR/F78XD", "text": "Home run to extra deep left-center.",
       "note": "Hit locations live inside the trajectory modifier and Retrosheet documents the zones only in a diagram, hitloc.jpg. The grammar below was read off the data: a zone of one or two fielder positions, then a side (L, R, M), a depth (S, D, XD) and F for foul." },
@@ -44,6 +59,8 @@
   ],
   "shorthand": [
     { "event": "ZZ9/QQ",
-      "note": "An event never seen before must come back unread, with the shorthand shown as written. The fallback is the honest half of the parser." }
+      "note": "An event never seen before must come back unread, with the shorthand shown as written. The fallback is the honest half of the parser." },
+    { "event": "K+ZZ",
+      "note": "A strikeout the parser reads with a second event it doesn't: the whole play stays shorthand, never a strikeout with the rest left off." }
   ]
 }

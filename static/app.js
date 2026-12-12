@@ -1006,12 +1006,23 @@ function describeBasic(play, mods) {
      letters the hits also begin with -- SB2 would otherwise read as a single,
      WP as a walk -- so precedence is doing real work here, not tidiness. */
   if (/^(SB|CS|POCS|PO)[123H]/.test(play)) {
-    return play.split(';').map(one => {
-      const q = one.match(/^(POCS|CS|SB|PO)([123H])/);
+    return play.split(';').map((one, i) => {
+      const q = one.match(/^(POCS|CS|SB|PO)([123H])(?:\(([^)]*)\))?/);
       if (!q) return one;
       const base = BASE_NAME[q[2] === 'H' ? 'H' : +q[2]];
-      return { SB: 'Stole ', CS: 'Caught stealing ', PO: 'Picked off ',
-               POCS: 'Picked off and caught stealing ' }[q[1]] + base;
+      /* An E inside the parentheses undoes the out: PO2(E1) is a pickoff
+         throw the pitcher threw away, CSH(13E2) a runner the catcher dropped
+         the ball on. 18,370 plays read as outs that weren't. */
+      const err = q[1] !== 'SB' && q[3] && q[3].match(/E(\d)/);
+      const by = err && FIELDER[+err[1]];
+      const said = by
+        ? { PO: `Pickoff attempt at ${base}, error by the ${by}`,
+            CS: `Stealing ${base}, safe on an error by the ${by}`,
+            POCS: `Picked off stealing ${base}, safe on an error by the ${by}` }[q[1]]
+        : { SB: 'Stole ', CS: 'Caught stealing ', PO: 'Picked off ',
+            POCS: 'Picked off and caught stealing ' }[q[1]] + base;
+      // "Stole third, stole second": one sentence, so one capital.
+      return i ? said.charAt(0).toLowerCase() + said.slice(1) : said;
     }).join(', ');
   }
   if (play.startsWith('WP')) return 'Wild pitch';
@@ -1090,12 +1101,39 @@ function describePlay(ev) {
   // ball. The specification says all five can be safely ignored.
   const clean = ev.replace(/[!?#]/g, '');
   const dot = clean.indexOf('.');
-  const head = (dot < 0 ? clean : clean.slice(0, dot)).replace(/[+\-]/g, '');
+  const rawHead = dot < 0 ? clean : clean.slice(0, dot);
+  /* A strikeout or a walk can carry a second event: K+SB3 is strike three
+     with the runner stealing third on the pitch, W+WP ball four in the dirt.
+     That + is not the hard-hit mark, so it is found before the marks are
+     stripped; read as one play it dropped the steal, the caught stealing and
+     the double play from 38,499 plays. If the second half can't be read, the
+     whole play stays shorthand. */
+  const combo = rawHead.match(/^(K\d*|W|IW|I)\+([^/]+)(\/.*)?$/);
+  const head = (combo ? combo[1] + (combo[3] || '') : rawHead).replace(/[+\-]/g, '');
   const parts = head.split('/');
-  const main = describeBasic(parts[0], parts.slice(1));
+  let main = describeBasic(parts[0], parts.slice(1));
+  if (main && combo) {
+    const also = describeAlso(combo[2].replace(/[+\-]/g, ''));
+    const mods = parts.slice(1);
+    const dp = mods.some(m => /^(GDP|LDP|FDP|BGDP|BPDP|DP)$/.test(m));
+    const tp = mods.some(m => /^(GTP|LTP|TP)$/.test(m));
+    main = also ? [main, also, ...(tp ? ['Triple play'] : dp ? ['Double play'] : [])].join('. ')
+      : null;
+  }
   const runners = describeAdvances(dot < 0 ? '' : clean.slice(dot + 1));
   if (!main) return { text: '', raw: ev, known: false };
   return { text: [main, ...runners].join('. ') + '.', raw: ev, known: true };
+}
+
+/* The second half of K+event or W+event: by the specification a running play
+   or a battery mistake, nothing else. An error here is the fielder's, not the
+   batter's way on -- in K+E2 the catcher's throw got away -- so it is named
+   as an error rather than read as "reached on an error". */
+function describeAlso(play) {
+  let m;
+  if ((m = play.match(/^E(\d)/))) return 'Error by the ' + FIELDER[+m[1]];
+  if (!/^(SB|CS|POCS|PO|WP|PB|OA|DI)/.test(play)) return null;
+  return describeBasic(play, []);
 }
 
 /* One row per play, grouped by half-inning. The shorthand is kept beside the
