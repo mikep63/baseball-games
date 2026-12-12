@@ -18,11 +18,30 @@ second entry that disagrees with the first.
 
 ---
 
-## Two apps, not one · proposed 2026-08-25
+## One app: the games join Baseball Register · settled 2026-12-12
 
-**Status: proposed, not settled.** The question was asked and analysed; what
-follows is a recommendation awaiting a decision, and the cross-link it proposes
-is not built.
+**Status: settled 2026-12-12, reversing the August proposal below.** The games
+go into the Baseball Register iOS app as a Games tab, after its 1.7 (Lahman's
+2026 season). `baseball-games-ios` does not ship on its own; its GamesKit
+package and screens move into Register. This website goes private when that
+Register release ships: the games become a $9.99 one-time unlock in the app,
+and a free public copy beside it would undercut it. This repository stays,
+as the pipeline that builds the files the app downloads (`check_plays.py` and
+`spec/plays_english.json` with it).
+
+Why the August reasons no longer hold. They were about two websites: one 1 GB
+Pages budget for both, and the records site's offline PWA, which a 632 MB
+neighbour would end. With this site retired, neither applies. In the app the
+core stays offline: seasons, players and leaders remain bundled, and games
+download a season or a club at a time from Cloudflare R2. What a merge buys
+is what the cross-link below was a stand-in for, done properly: a player's
+page opens his games, a club's season its games and race, a series its box
+scores, all inside one app. "The totals will disagree" (below) still applies,
+and the app labels game-summed totals as Retrosheet's beside Lahman's.
+
+The August entry follows as it was written.
+
+### Two apps, not one · proposed 2026-08-25 (superseded)
 
 The question: `baseball-games` and `baseball-records` are visibly siblings —
 same stdlib-only Python server, same `docs/` Pages build, same `api-local.js`
@@ -31,7 +50,7 @@ app to be made out of the best of both?
 
 Recommendation: **no — keep two apps, and cross-link them.**
 
-### What they share is architecture, not code
+#### What they share is architecture, not code
 
 Measured rather than guessed. Sorting each file pair and intersecting them —
 which over-counts, since it scores every `});` as a match — gives 50 shared
@@ -53,7 +72,7 @@ Vendoring 74 lines of Favorites into a shared file, across two repositories
 whose whole premise is that they install nothing, costs more ceremony than the
 duplication does.
 
-### The deployment profiles do not fit one budget
+#### The deployment profiles do not fit one budget
 
 `baseball-records/docs` is 18 MB and an offline PWA — service worker, manifest,
 ~5 MB on the phone, works with no connection. `baseball-games/docs` is 632 MB
@@ -65,7 +84,7 @@ every release. It also ends the PWA: nobody caches 632 MB on a phone, and
 "works on the plane" is one of the records app's better properties, which exists
 only because that app is small.
 
-### They answer different questions, off differently-licensed sources
+#### They answer different questions, off differently-licensed sources
 
 The README here already draws the line: records answers *what did he do in
 1927*, this one answers *what did he do on the 12th of August*. That is also a
@@ -74,7 +93,7 @@ condition — and two update cadences against two upstreams. With
 `baseball-games-ios` pending and counted as a front end by the parity rule in
 CLAUDE.md, it is a poor moment to restructure the web app underneath it.
 
-### Rejected
+#### Rejected
 
 - **Merge into one app**, for the three reasons above.
 - **A shared frontend library across the two repositories.** There is nothing
@@ -83,7 +102,7 @@ CLAUDE.md, it is a poor moment to restructure the web app underneath it.
 - **A third repository for shared design notes.** One document is less ceremony
   than a repository to hold it, which is why this file lives here.
 
-### Followup: cross-link the two instead
+#### Followup: cross-link the two instead
 
 This is the part of a merge actually worth having, and it is an afternoon
 rather than a rewrite.
