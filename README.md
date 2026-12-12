@@ -86,6 +86,7 @@ because JavaScriptCore has no `DecompressionStream` either.
 | `build_site.py` | export `docs/` for Pages |
 | `static/` | the frontend: `index.html`, `app.js`, `style.css`, `api-local.js` |
 | `test_views.sh` | re-record fixtures, render every view, check both backends agree |
+| `check_plays.py` | hold the play English to every stored play, and to Retrosheet's own decoding of where each runner went |
 | `spec/plays_english.json` | the shorthand and the English it must read as — the one thing a second front end reimplements rather than reads |
 
 ## What the data can and can't say
@@ -248,6 +249,19 @@ silent disagreements: a roster sorted by given name rather than surname, an
 unstable tie-break in the game list, attendance rounded on one side only, and
 NULL leagues sorting last instead of first.
 
+`check_plays.py` tests the play English against the plays themselves, which
+the spec's chosen cases can't. Every distinct play in `retro.sqlite` must read,
+and every runner's move after the full stop must land where Retrosheet's own
+parsed play files put that runner: out, scored, or on a base. By default it
+checks the newest three seasons and a spread back to 1925, about 83,000 moves,
+in under half a minute. It found the reader calling 9,138 runners out whom an
+error had saved, and dropping the caught stealings Retrosheet's fall 2026
+notation tucks inside a move.
+
+```sh
+python3 check_plays.py
+```
+
 The build itself is checked by reconciling the box scores against the game
 logs, which are independent sources for the same games: summed batting lines
 match the game log's team totals for **100%** of games in every era, and where
@@ -309,8 +323,9 @@ a new form loads without complaint and is only misread on the page. Fall 2026
 let a steal or caught stealing ride inside a runner's move, `W.1X3(CS3(15))`,
 which the play reader silently dropped until it was taught. A move it can't
 read now leaves the whole play as shorthand, so a new form shows as shorthand
-rather than as a play missing a runner. Add the new form to
-`spec/plays_english.json` and teach both front ends. The same page lists the
+rather than as a play missing a runner. `python3 check_plays.py --refresh`
+finds both kinds of trouble. Add the new form to `spec/plays_english.json` and
+teach both front ends. The same page lists the
 games revised (`Fall2026updates.csv` that time: 9,171 games).
 
 ## Licence

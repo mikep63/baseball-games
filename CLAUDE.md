@@ -34,6 +34,8 @@ expanded at the moment of reading, so the English lives only in `describePlay`.
 particular language, so a second front end can be held to the same sentences.
 `test_views.js` runs it. **Change a sentence and you are changing the spec**:
 edit that file, not the expectations, because there are none anywhere else.
+The spec holds chosen cases; `check_plays.py` holds the reader to every play
+(below).
 
 ## Before you call anything done
 
@@ -57,6 +59,14 @@ python3 build_site.py    # ~3 min; writes docs/
 Working on `static/` alone? `jsc test_views.js` runs the view half in seconds
 with no database and no server.
 
+Touched `describePlay` or anything it calls, or taken a new Retrosheet release?
+
+```sh
+python3 check_plays.py   # ~25 s; every stored play reads, every runner lands where Retrosheet says
+```
+
+It must end with **"0 unread"** and **"0 disagree"**.
+
 ## What is committed and what is not
 
 | | |
@@ -69,8 +79,9 @@ with no database and no server.
 that headroom is why the play shards are gzipped rather than plain. Check the
 number before adding anything large.
 
-Nothing at runtime contacts Retrosheet. `update_data.py` is the only thing that
-reaches the network, about once a year.
+Nothing at runtime contacts Retrosheet. `update_data.py` reaches the network
+about once a year, and `check_plays.py` fetches Retrosheet's parsed play files
+(about 7 MB a season, kept in `data/parsed/`) the first time it runs.
 
 ## Conventions worth keeping
 
