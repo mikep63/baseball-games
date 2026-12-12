@@ -17,9 +17,10 @@ function avg(h, ab) {
   return (h / ab).toFixed(3).replace(/^0/, '');
 }
 
-/* Blank, not 0.00, when the earned runs were never recorded: 1906 has them for
-   17 of its 3,090 pitching lines and 1907 for 1,635 of 3,229, so a pitcher in
-   those seasons summed to NULL and read as though he had allowed nothing. */
+/* Blank, not 0.00, when the earned runs were never recorded: 1905 has none,
+   1906 has them for 1,544 of its 3,073 pitching lines (it was 17 before the
+   December 2026 release), so a pitcher in those seasons summed to NULL and
+   read as though he had allowed nothing. 1907 is whole now. */
 function era(er, outs) {
   if (!outs || er === null || er === undefined) return '';
   return (er * 27 / outs).toFixed(2);
@@ -1829,8 +1830,8 @@ async function viewAbout() {
       cover the National Association of 1871–75 (all but five games), the National
       League from 1895, and both leagues from the American League's first season
       in 1901. The play-by-play
-      starts later: complete for the American and National Leagues from 1908,
-      and before that only 33 scattered games back to 1900. The Federal League
+      starts later: complete for the American and National Leagues from 1907,
+      and before that only 28 scattered games back to 1900. The Federal League
       of 1914–15 has no box scores at all — 1,243 games with the result and the
       team's totals and no player lines — so a career that passed through it
       skips those seasons: Benny Kauff led the league twice, and his page goes

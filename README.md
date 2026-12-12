@@ -99,9 +99,10 @@ Worth knowing before trusting a number:
   December 2026 release added the National Association (1,081 of its 1,086
   games) and the 1895 and 1896 National League (1,588 of 1,591), so the wall is
   1894 now, and the National Association stands on the far side of it.
-- **Play-by-play is complete for the AL and NL from 1908**, which is earlier
+- **Play-by-play is complete for the AL and NL from 1907**, which is earlier
   than Retrosheet's reputation suggests — 1908 and 1909 arrived complete with
-  the summer 2026 release. Four seasons are one game short. The Federal League
+  the summer 2026 release, and 1907 (1,238 games, where it had 5) with the
+  December one. Before 1907 there are 28 scattered games back to 1900. Four seasons are one game short. The Federal League
   of 1914–15 is the whole of the apparent gap in those years.
 - **The Federal League of 1914–15 has no box scores at all.** Its 1,243 games
   carry the game log's result and team totals and not one player line — no
@@ -140,12 +141,13 @@ Worth knowing before trusting a number:
 - **Negro League games are not in the game logs at all.** Their headers here are
   synthesised from the box-score files, and Retrosheet notes most were deduced
   from newspaper accounts.
-- **Earned runs effectively start in 1908.** 1906 records them for 17 of its
-  3,090 pitching lines and 1907 for about half. A season that has none sums to
-  NULL and shows no ERA at all; 1907 sums what it has, so an ERA for that
+- **Earned runs effectively start in 1907.** 1905 has none, and 1906 records
+  them for 1,544 of its 3,073 pitching lines. A season that has none sums to
+  NULL and shows no ERA at all; 1906 sums what it has, so an ERA for that
   season is a partial numerator over a whole denominator and reads far too low.
-  Everything from 1908 is complete — it was 1910 before the summer 2026
-  release, which is what those event files bought.
+  Everything from 1907 is complete — it was 1910 before the summer 2026
+  release and 1908 before the December one, which is what those event files
+  bought.
 - **Wins, losses, saves, starts, complete games and shutouts are derived, not
   read.** No box score carries them: the decision is a column on the game, and a
   complete game is the fact that his side used nobody else. They are counted per
